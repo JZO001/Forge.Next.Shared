@@ -42,6 +42,7 @@ object hashing, exception‑to‑error conversion, file‑system probing and lig
   - [Consts](#consts)
   - [InitializationException](#initializationexception)
 - [Keywords](#keywords)
+- [Support the Project](#support-the-project)
 - [License](#license)
 
 ---
@@ -952,6 +953,24 @@ token support, LINQ extensions, IEnumerable extensions, ISet extensions, fault-t
 handling, safe event invocation, WinForms, WPF, UI thread invocation, reflection, application
 diagnostics, logging helpers, file system utilities, enterprise .NET development, reusable
 components, boilerplate reduction.
+
+---
+
+## Support the Project
+
+**Forge.Next.Shared** is developed and maintained independently and provided free of charge.
+
+If this library saves you development time, helps your business, or makes your daily work easier, please consider giving the repository a ⭐ on GitHub.
+
+- ⭐ [Star the repository](https://github.com/JZO001/Forge.Next.Shared/stargazers)
+- 💬 Share your feedback and experiences
+- 🐛 [Report bugs and suggest improvements](https://github.com/JZO001/Forge.Next.Shared/issues)
+- 📢 Recommend the library to other developers
+- ☕ Consider sponsoring its continued development
+
+Even a simple GitHub star is a meaningful way to say thank you.
+
+**Open source is free to use, but it is not free to create and maintain.**
 
 ---
 
