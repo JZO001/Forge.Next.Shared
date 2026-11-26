@@ -2,6 +2,19 @@
 
 **Less boilerplate. More clarity. Better .NET code.**
 
+[![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![.NET 9](https://img.shields.io/badge/.NET-9-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![.NET 11](https://img.shields.io/badge/.NET-11-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![.NET Framework 4.8](https://img.shields.io/badge/.NET_Framework-4.8-512BD4?logo=dotnet&logoColor=white)](https://learn.microsoft.com/dotnet/framework/)
+![C#](https://img.shields.io/badge/Language-C%23-239120)
+
+[![NuGet version](https://img.shields.io/nuget/v/Forge.Next.Shared?logo=nuget&logoColor=white)](https://www.nuget.org/packages/Forge.Next.Shared)
+[![NuGet downloads](https://img.shields.io/nuget/dt/Forge.Next.Shared?logo=nuget&logoColor=white)](https://www.nuget.org/packages/Forge.Next.Shared)
+[![License](https://img.shields.io/github/license/JZO001/Forge.Next.Shared)](https://github.com/JZO001/Forge.Next.Shared)
+[![GitHub stars](https://img.shields.io/github/stars/JZO001/Forge.Next.Shared?logo=github)](https://github.com/JZO001/Forge.Next.Shared/stargazers)
+[![ErrorOr](https://img.shields.io/badge/ErrorOr-Integration-orange)](https://github.com/amantinband/error-or)
+
 **Forge Patterns and Practices** — a small, dependency-light collection of helper types and extension
 methods that smooth over common .NET tasks: fluent boolean branching, deep sequence comparison,
 exception‑safe execution that returns [`ErrorOr`](https://github.com/amantinband/error-or) results,
@@ -27,6 +40,7 @@ object hashing, exception‑to‑error conversion, file‑system probing and lig
   - [LogUtils](#logutils)
   - [Consts](#consts)
   - [InitializationException](#initializationexception)
+- [Keywords](#keywords)
 - [License](#license)
 
 ---
@@ -923,6 +937,18 @@ catch (IOException io)
     throw new InitializationException("Could not load configuration.", io);
 }
 ```
+
+---
+
+## Keywords
+
+C# extension methods, .NET utility library, .NET 8, .NET 9, .NET 10, .NET 11,
+.NET Framework 4.8, ErrorOr extensions, functional error handling, result pattern,
+exception-safe execution, fluent API, functional programming, async error handling,
+deep collection comparison, deep equality, object hashing, SHA-256, SHA-384, SHA-512,
+SHA-3, cancellation token support, LINQ extensions, fault-tolerant event handling,
+safe event invocation, WinForms, WPF, UI thread invocation, application diagnostics,
+file system utilities, enterprise .NET development, reusable components, boilerplate reduction.
 
 ---
 
