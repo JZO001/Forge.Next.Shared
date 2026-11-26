@@ -1,5 +1,7 @@
 # Forge.Next.Shared
 
+**Less boilerplate. More clarity. Better .NET code.**
+
 **Forge Patterns and Practices** — a small, dependency-light collection of helper types and extension
 methods that smooth over common .NET tasks: fluent boolean branching, deep sequence comparison,
 exception‑safe execution that returns [`ErrorOr`](https://github.com/amantinband/error-or) results,
@@ -9,6 +11,7 @@ object hashing, exception‑to‑error conversion, file‑system probing and lig
 
 ## Table of contents
 
+- [Functional error handling with ErrorOr](#functional-error-handling-with-erroror)
 - [Installation](#installation)
 - [Requirements](#requirements)
 - [Quick start](#quick-start)
@@ -25,6 +28,88 @@ object hashing, exception‑to‑error conversion, file‑system probing and lig
   - [Consts](#consts)
   - [InitializationException](#initializationexception)
 - [License](#license)
+
+---
+
+## Functional error handling with ErrorOr
+
+Stop writing the same `try`/`catch` boilerplate in every service, repository and application handler.
+Forge.Next.Shared integrates with [`ErrorOr`](https://github.com/amantinband/error-or) to make failures
+explicit, reduce repetitive exception handling and keep the happy path easy to read.
+
+### From try/catch to a single expression
+
+**Before — traditional exception handling:**
+
+```csharp
+using ErrorOr;
+
+ErrorOr<int> ParseNumber(string input)
+{
+    try
+    {
+        return int.Parse(input);
+    }
+    catch (Exception ex)
+    {
+        return Error.Validation(description: ex.Message);
+    }
+}
+```
+
+**After — with Forge.Next.Shared:**
+
+```csharp
+using ErrorOr;
+using Forge.Next.Shared;
+
+ErrorOr<int> ParseNumber(string input) =>
+    input.Protect<string, int>(s => int.Parse(s), ErrorType.Validation);
+```
+
+The result is still an `ErrorOr<int>`, but the repetitive exception-handling code is gone.
+`Protect` also captures exception details and the inner-exception chain as structured error metadata.
+
+### Async operations, side effects and existing exceptions
+
+```csharp
+// Protect an asynchronous operation that already returns Task<ErrorOr<User>>.
+ErrorOr<User> user = await userId.ProtectAsync(
+    (id, ct) => repository.GetAsync(id, ct),
+    rethrowCancellation: true,
+    cancellationToken: cancellationToken);
+
+// Run a side effect and return the original object on success.
+ErrorOr<Order> validated = order.ProtectDo(o => o.Validate());
+
+// Protect an asynchronous side effect and return the original document on success.
+ErrorOr<Document> saved = await document.ProtectDoAsync(
+    (d, ct) => storage.SaveAsync(d, ct),
+    rethrowCancellation: true,
+    cancellationToken: cancellationToken);
+```
+
+Already handling an exception? Convert it into a typed error result without manually building an error
+for every exception in its inner-exception chain:
+
+```csharp
+catch (Exception ex)
+{
+    logger.LogError(ex, "The operation failed");
+    return ex.ToErrorOrError<User>(includeStackTrace: false);
+}
+```
+
+Use `Protect` and `ProtectAsync` for value-returning operations, `ProtectDo` and `ProtectDoAsync` for
+side effects, and `ToErrorOrError` when converting exceptions you have already caught. For errors that
+cross application boundaries, consider omitting stack traces and avoid exposing sensitive exception
+messages or metadata.
+
+The goal is not to eliminate exceptions from .NET, but to turn them into explicit, composable results
+at the boundaries where result-based error handling makes sense.
+
+See [ObjectExtensions](#objectextensions) and [ExceptionErrorOrExtensions](#exceptionerrororextensions)
+for the complete API, cancellation behavior and configuration options.
 
 ---
 
